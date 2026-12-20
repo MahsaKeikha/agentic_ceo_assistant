@@ -27,7 +27,7 @@ def authorize(action: str, context: dict | None = None) -> dict:
     context = context or {}
     if action in PROTECTED_ACTIONS:
         return {"allowed": False, "reason": "protected executive action requires authorized human authority"}
-    missing = [key for key in REQUIRED_REVIEWS if not context.get(key)]
+    missing = [key for key in REQUIRED_REVIEWS if context.get(key) is not True]
     if missing:
         return {"allowed": False, "reason": "missing required executive review", "missing": missing}
     checks = {
